@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    @apply bg-[#171717] text-[#F5F5F5];
+  }
+
+  body {
+    @apply min-h-screen relative transition-colors duration-300;
+  }
+}
+
+/* Glassmorphism effect for cards and buttons */
+.glass {
+  @apply bg-[#171717]/50 backdrop-blur-md border border-[#F5F5F5]/20 rounded-xl;
+}
+
+/* Subtle hover effect for cards */
+.glass:hover {
+  @apply bg-[#171717]/70;
+}
+
+/* Ensure canvas covers entire viewport */
+canvas {
+  @apply absolute top-0 left-0 w-full h-full z-[-1];
+}
+
+/* Button gradient animation */
+.button-gradient {
+  @apply relative bg-gradient-to-r from-[#F5F5F5]/20 to-[#F5F5F5]/10 text-[#F5F5F5] px-8 py-4 rounded-lg overflow-hidden transition-all duration-300;
+}
+
+.button-gradient::before {
+  @apply absolute inset-0 bg-gradient-to-r from-[#F5F5F5]/40 to-[#F5F5F5]/20 opacity-0 transition-opacity duration-300;
+  content: '';
+}
+
+.button-gradient:hover::before {
+  @apply opacity-100;
+}
+
+.button-gradient:hover {
+  @apply transform translate-y-[-2px] shadow-lg;
+}
+
+@keyframes lightSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+.animate-lightSweep {
+  animation: lightSweep 2s infinite;
+  mix-blend-mode: overlay;
+}
